@@ -3,7 +3,7 @@
 ## Official Identity (Verified)
 - [x] Application Name: `Photo Watermark Pro`
 - [x] Package/Identity/Name: `NitaiStudio.PhotoWatermarkPro`
-- [x] Package/Identity/Publisher: `CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592`
+- [x] Package/Identity/Publisher: `CN=BEDDC7D9-ACD5-4D93-AEC9-C98C64F43592`
 - [x] PublisherDisplayName: `Nitai Studio`
 - [x] Package Family Name (PFN): `NitaiStudio.PhotoWatermarkPro_pd867tecq7eyy`
 - [x] Package SID: `S-1-15-2-2983232094-4255784119-1985166702-3564308746-3441466309-1803982729-3026931854`

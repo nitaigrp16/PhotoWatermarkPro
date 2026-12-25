@@ -8,7 +8,7 @@ public static class AppIdentity
 {
     public const string ApplicationName = "Photo Watermark Pro";
     public const string PackageIdentityName = "NitaiStudio.PhotoWatermarkPro";
-    public const string PackagePublisher = "CN=BEDDC7D9-AC5D-4D93-AEC9-C98C64F43592";
+    public const string PackagePublisher = "CN=BEDDC7D9-ACD5-4D93-AEC9-C98C64F43592";
     public const string PublisherDisplayName = "Nitai Studio";
     public const string PackageFamilyName = "NitaiStudio.PhotoWatermarkPro_pd867tecq7eyy";
     public const string PackageSid = "S-1-15-2-2983232094-4255784119-1985166702-3564308746-3441466309-1803982729-3026931854";
