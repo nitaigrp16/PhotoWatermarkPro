@@ -35,6 +35,12 @@ if (-not $makeAppx) {
 if (-not $makeAppx) { throw "makeappx.exe not found. Install the Windows 10/11 SDK." }
 
 & $makeAppx pack /d $staging /p $absOutput /o
+if ($LASTEXITCODE -ne 0) {
+    throw "makeappx.exe failed with exit code $LASTEXITCODE"
+}
+if (-not (Test-Path $absOutput)) {
+    throw "Expected MSIX file was not created: $absOutput"
+}
 Write-Host "MSIX created: $absOutput" -ForegroundColor Green
 
 if ($PfxPath -and (Test-Path $PfxPath)) {
@@ -46,6 +52,9 @@ if ($PfxPath -and (Test-Path $PfxPath)) {
     }
     if (-not $signTool) { throw "signtool.exe not found." }
     & $signTool sign /fd SHA256 /a /f $PfxPath /p $PfxPassword $absOutput
+    if ($LASTEXITCODE -ne 0) {
+        throw "signtool.exe failed with exit code $LASTEXITCODE"
+    }
     Write-Host "MSIX signed successfully." -ForegroundColor Green
 } else {
     Write-Host "NOTE: Unsigned MSIX ready for Microsoft Store upload (Store re-signs on submission). Provide -PfxPath for local sideload testing." -ForegroundColor Yellow

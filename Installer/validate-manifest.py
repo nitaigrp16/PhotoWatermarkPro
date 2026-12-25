@@ -63,9 +63,7 @@ missing = []
 for rel in logo_paths:
     norm = os.path.join(PKG_DIR, rel.replace("\\", os.sep))
     if not os.path.isfile(norm):
-        base, ext = os.path.splitext(norm)
-        if not os.path.isfile(f"{base}.scale-100{ext}"):
-            missing.append(rel)
+        missing.append(rel)
 
 if missing:
     print(f"ERROR: Missing MSIX asset(s): {missing}")
