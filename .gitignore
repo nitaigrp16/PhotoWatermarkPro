@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+.vs/
+.idea/
+publish/
+TestResults/
+*.msix
+*.appx
+*.pfx
+*.cer
+Installer/Output/*.msix
+Installer/Output/staging/

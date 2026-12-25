@@ -1,0 +1,115 @@
+<UserControl x:Class="PhotoWatermarkPro.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20">
+    <StackPanel MaxWidth="920">
+      <DockPanel Margin="0,0,0,16">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Reset Defaults" Command="{Binding Settings.ResetDefaultsCommand}"/>
+          <Button Style="{StaticResource GoldButtonStyle}" Content="Save Settings" Command="{Binding Settings.SaveCommand}" Margin="10,0,0,0"/>
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Text="Settings &amp; Privacy" Style="{StaticResource PageTitleStyle}"/>
+          <TextBlock Text="All settings persist locally on this computer. Zero cloud sync, telemetry, or ads." Style="{StaticResource MutedStyle}"/>
+        </StackPanel>
+      </DockPanel>
+
+      <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock Text="Appearance &amp; Language" Style="{StaticResource SectionTitleStyle}"/>
+          <UniformGrid Columns="2">
+            <StackPanel Margin="0,0,8,0">
+              <TextBlock Text="Application Theme" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.ThemeModes}" SelectedItem="{Binding Settings.Settings.Theme}"/>
+            </StackPanel>
+            <StackPanel Margin="8,0,0,0">
+              <TextBlock Text="Language (Default: English)" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.Languages}" SelectedValue="{Binding Settings.Settings.Language}" SelectedValuePath="Code" DisplayMemberPath="NativeName"/>
+            </StackPanel>
+          </UniformGrid>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock Text="Watermark &amp; Export Defaults" Style="{StaticResource SectionTitleStyle}"/>
+          <TextBlock Text="Default Output Directory" Style="{StaticResource LabelStyle}"/>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButtonStyle}" Content="Browse…" Command="{Binding Settings.BrowseDefaultOutputFolderCommand}" Margin="8,0,0,0"/>
+            <TextBox Text="{Binding Settings.Settings.DefaultOutputDirectory}"/>
+          </DockPanel>
+          <TextBlock Text="Default Logo File" Style="{StaticResource LabelStyle}"/>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButtonStyle}" Content="Browse…" Command="{Binding Settings.BrowseDefaultLogoCommand}" Margin="8,0,0,0"/>
+            <TextBox Text="{Binding Settings.Settings.DefaultLogoPath}"/>
+          </DockPanel>
+          <UniformGrid Columns="3" Margin="0,6,0,0">
+            <StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Default Watermark Type" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.WatermarkTypes}" SelectedItem="{Binding Settings.Settings.DefaultWatermarkType}"/>
+            </StackPanel>
+            <StackPanel Margin="3,0,3,0">
+              <TextBlock Text="Default Position" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.Positions}" SelectedItem="{Binding Settings.Settings.DefaultPosition}"/>
+            </StackPanel>
+            <StackPanel Margin="6,0,0,0">
+              <TextBlock Text="Default Output Format" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.ExportFormats}" SelectedItem="{Binding Settings.Settings.DefaultOutputFormat}"/>
+            </StackPanel>
+          </UniformGrid>
+          <UniformGrid Columns="3" Margin="0,6,0,0">
+            <StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Default Opacity (0.0 – 1.0)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Settings.Settings.DefaultOpacity}"/>
+            </StackPanel>
+            <StackPanel Margin="3,0,3,0">
+              <TextBlock Text="Default JPEG Quality (10–100)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Settings.Settings.DefaultJpegQuality}"/>
+            </StackPanel>
+            <StackPanel Margin="6,0,0,0">
+              <TextBlock Text="Default Metadata Policy" Style="{StaticResource LabelStyle}"/>
+              <ComboBox ItemsSource="{Binding Settings.MetadataPolicies}" SelectedItem="{Binding Settings.Settings.DefaultMetadataPolicy}"/>
+            </StackPanel>
+          </UniformGrid>
+          <CheckBox Content="Preserve embedded ICC color profiles where supported" IsChecked="{Binding Settings.Settings.PreserveColorProfile}" Margin="0,10,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock Text="Performance, Memory &amp; Editor" Style="{StaticResource SectionTitleStyle}"/>
+          <UniformGrid Columns="3">
+            <StackPanel Margin="0,0,6,0">
+              <TextBlock Text="Batch Concurrency (1–4)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Settings.Settings.MaxBatchConcurrency}" ToolTip="Use 1 or 2 on 4 GB RAM PCs."/>
+            </StackPanel>
+            <StackPanel Margin="3,0,3,0">
+              <TextBlock Text="Image Safety Limit (MP)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Settings.Settings.MaxImageMegapixels}"/>
+            </StackPanel>
+            <StackPanel Margin="6,0,0,0">
+              <TextBlock Text="Undo History Limit" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Settings.Settings.UndoHistoryLimit}"/>
+            </StackPanel>
+          </UniformGrid>
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <CheckBox Content="Show Alignment Guides" IsChecked="{Binding Settings.Settings.ShowAlignmentGuides}" Margin="0,0,18,0"/>
+            <CheckBox Content="Snap to Guides" IsChecked="{Binding Settings.Settings.SnapToGuides}" Margin="0,0,18,0"/>
+            <CheckBox Content="Completion Notifications" IsChecked="{Binding Settings.Settings.EnableNotifications}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource CardStyle}">
+        <StackPanel>
+          <TextBlock Text="Privacy &amp; Locally Stored Data" Style="{StaticResource SectionTitleStyle}"/>
+          <TextBlock Text="{Binding Settings.StoredDataSummary}" FontFamily="Consolas, monospace" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Data Folder" Command="{Binding Settings.OpenDataFolderCommand}"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Diagnostics Logs" Command="{Binding Settings.OpenLogsFolderCommand}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

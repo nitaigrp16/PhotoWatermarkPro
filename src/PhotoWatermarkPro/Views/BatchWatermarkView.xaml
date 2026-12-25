@@ -1,0 +1,138 @@
+<UserControl x:Class="PhotoWatermarkPro.Views.BatchWatermarkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:PhotoWatermarkPro.Converters">
+  <UserControl.Resources>
+    <conv:StatusToBrushConverter x:Key="StatusBrush"/>
+  </UserControl.Resources>
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header & Toolbar -->
+    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Style="{StaticResource PrimaryButtonStyle}" Content="+ Add Files" Command="{Binding Batch.AddFilesCommand}"/>
+        <Button Style="{StaticResource PrimaryButtonStyle}" Content="+ Add Folder" Command="{Binding Batch.AddFolderCommand}" Margin="8,0,0,0"/>
+        <Button Style="{StaticResource SecondaryButtonStyle}" Content="↑" Command="{Binding Batch.MoveSelectedUpCommand}" Margin="8,0,0,0" ToolTip="Move Up" Padding="10,7"/>
+        <Button Style="{StaticResource SecondaryButtonStyle}" Content="↓" Command="{Binding Batch.MoveSelectedDownCommand}" Margin="4,0,0,0" ToolTip="Move Down" Padding="10,7"/>
+        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Preview" Command="{Binding Batch.PreviewSelectedCommand}" Margin="8,0,0,0"/>
+        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Remove" Command="{Binding Batch.RemoveSelectedCommand}" Margin="6,0,0,0"/>
+        <Button Style="{StaticResource DangerButtonStyle}" Content="Clear" Command="{Binding Batch.ClearQueueCommand}" Margin="6,0,0,0"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="Batch Watermark Engine" Style="{StaticResource PageTitleStyle}"/>
+        <TextBlock Text="Memory-aware queue processing hundreds of photos locally without modifying originals." Style="{StaticResource MutedStyle}"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Main Queue + Config Sidebar -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="12"/>
+        <ColumnDefinition Width="320"/>
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="0" ClipToBounds="True">
+        <DataGrid ItemsSource="{Binding Batch.Queue}" SelectedItem="{Binding Batch.SelectedItem}" IsReadOnly="True" BorderThickness="0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="44"/>
+            <DataGridTextColumn Header="Filename" Binding="{Binding FileName}" Width="1.6*"/>
+            <DataGridTextColumn Header="Format" Binding="{Binding Format}" Width="74"/>
+            <DataGridTextColumn Header="Dimensions" Binding="{Binding Dimensions}" Width="105"/>
+            <DataGridTextColumn Header="Input" Binding="{Binding SourceSizeDisplay}" Width="78"/>
+            <DataGridTextColumn Header="Template" Binding="{Binding AssignedTemplateName}" Width="120"/>
+            <DataGridTextColumn Header="Status" Binding="{Binding StatusMessage}" Width="115">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="FontWeight" Value="SemiBold"/>
+                  <Setter Property="Foreground" Value="{Binding Status, Converter={StaticResource StatusBrush}}"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="Output" Binding="{Binding OutputSizeDisplay}" Width="78"/>
+            <DataGridTextColumn Header="Error" Binding="{Binding ErrorMessage}" Width="140"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+
+      <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="14">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="Batch Configuration" Style="{StaticResource SectionTitleStyle}"/>
+
+            <TextBlock Text="Assign Template to Selected Item" Style="{StaticResource LabelStyle}"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButtonStyle}" Content="Assign" Command="{Binding Batch.AssignTemplateToSelectedCommand}" Margin="6,0,0,0" Padding="10,4"/>
+              <ComboBox ItemsSource="{Binding Batch.AvailableTemplates}" SelectedItem="{Binding Batch.SelectedGroupTemplate}" DisplayMemberPath="Name"/>
+            </DockPanel>
+
+            <TextBlock Text="Output Format" Style="{StaticResource LabelStyle}"/>
+            <ComboBox ItemsSource="{Binding Workspace.ExportFormats}" SelectedItem="{Binding Workspace.ExportSettings.OutputFormat}"/>
+
+            <TextBlock Text="JPEG Quality" Style="{StaticResource LabelStyle}"/>
+            <Slider Minimum="10" Maximum="100" Value="{Binding Workspace.ExportSettings.JpegQuality}"/>
+
+            <TextBlock Text="Metadata Policy" Style="{StaticResource LabelStyle}"/>
+            <ComboBox ItemsSource="{Binding Workspace.MetadataPolicies}" SelectedItem="{Binding Workspace.ExportSettings.MetadataPolicy}"/>
+
+            <TextBlock Text="Conflict Resolution" Style="{StaticResource LabelStyle}"/>
+            <ComboBox ItemsSource="{Binding Workspace.ConflictResolutions}" SelectedItem="{Binding Workspace.ExportSettings.ConflictResolution}"/>
+
+            <TextBlock Text="Filename Template" Style="{StaticResource LabelStyle}"/>
+            <TextBox Text="{Binding Workspace.ExportSettings.FilenameTemplate}" ToolTip="Tokens: {name}, {prefix}, {suffix}, {seq:000}, {date}, {format}, {w}, {h}"/>
+            <UniformGrid Columns="2" Margin="0,4,0,0">
+              <StackPanel Margin="0,0,4,0">
+                <TextBlock Text="Prefix" Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Workspace.ExportSettings.Prefix}"/>
+              </StackPanel>
+              <StackPanel Margin="4,0,0,0">
+                <TextBlock Text="Suffix" Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Workspace.ExportSettings.Suffix}"/>
+              </StackPanel>
+            </UniformGrid>
+
+            <TextBlock Text="Output Folder" Style="{StaticResource LabelStyle}"/>
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButtonStyle}" Content="…" Command="{Binding Workspace.ChooseExportFolderCommand}" Margin="4,0,0,0" Padding="10,4"/>
+              <TextBox Text="{Binding Workspace.ExportSettings.OutputDirectory}" FontSize="11"/>
+            </DockPanel>
+            <CheckBox Content="Allow flattening transparent PNGs if exporting JPEG" IsChecked="{Binding Workspace.ExportSettings.AllowTransparencyFlatten}" Margin="0,10,0,0"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <!-- Bottom Progress & Controls -->
+    <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,12,0,0" Padding="14">
+      <StackPanel>
+        <UniformGrid Columns="6" Margin="0,0,0,10">
+          <TextBlock Text="{Binding Batch.TotalCount, StringFormat='Total: {0}'}" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding Batch.CompletedCount, StringFormat='Completed: {0}'}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+          <TextBlock Text="{Binding Batch.ProcessingCount, StringFormat='Processing: {0}'}" FontWeight="SemiBold" Foreground="{DynamicResource AccentBlueBrush}"/>
+          <TextBlock Text="{Binding Batch.FailedCount, StringFormat='Failed: {0}'}" FontWeight="SemiBold" Foreground="{DynamicResource DangerBrush}"/>
+          <TextBlock Text="{Binding Batch.SkippedCount, StringFormat='Skipped: {0}'}" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}"/>
+          <TextBlock Text="{Binding Batch.RemainingCount, StringFormat='Remaining: {0}'}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"/>
+        </UniformGrid>
+        <ProgressBar Value="{Binding Batch.OverallPercent}" Maximum="100" Margin="0,0,0,10"/>
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Style="{StaticResource GoldButtonStyle}" Content="▶ Start Batch" Command="{Binding Batch.StartBatchCommand}"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="⏸ Pause / Resume" Command="{Binding Batch.TogglePauseCommand}" Margin="8,0,0,0"/>
+            <Button Style="{StaticResource DangerButtonStyle}" Content="■ Cancel" Command="{Binding Batch.CancelBatchCommand}" Margin="8,0,0,0"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="↻ Retry Failed" Command="{Binding Batch.RetryFailedCommand}" Margin="8,0,0,0"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Folder" Command="{Binding Batch.OpenOutputFolderCommand}" Margin="8,0,0,0"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding Batch.StatusMessage}" FontSize="12.5" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding Batch.CurrentFileName, StringFormat='Current: {0}'}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}"/>
+          </StackPanel>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

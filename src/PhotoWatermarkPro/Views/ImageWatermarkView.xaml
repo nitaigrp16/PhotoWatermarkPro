@@ -1,0 +1,87 @@
+<UserControl x:Class="PhotoWatermarkPro.Views.ImageWatermarkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:PhotoWatermarkPro.Controls"
+             xmlns:conv="clr-namespace:PhotoWatermarkPro.Converters">
+  <UserControl.Resources>
+    <conv:PercentFormatterConverter x:Key="PctFmt"/>
+  </UserControl.Resources>
+  <Grid Margin="14">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="12"/>
+      <ColumnDefinition Width="380"/>
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="0" ClipToBounds="True">
+      <ctrl:WatermarkCanvasControl x:Name="ImgCanvas"
+                                   ImageSource="{Binding Workspace.WatermarkedImageSource}"
+                                   LayerBoundsList="{Binding Workspace.LayerBoundsList}"
+                                   SelectedLayerId="{Binding Workspace.SelectedLayerId, Mode=TwoWay}"
+                                   ShowGuides="{Binding Workspace.ShowGuides}"
+                                   SnapEnabled="{Binding Workspace.SnapToGuides}"
+                                   SafeMarginPercent="{Binding Workspace.SelectedMarginPercent}"/>
+    </Border>
+
+    <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="14">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="Image Watermark &amp; Quick Edits" Style="{StaticResource SectionTitleStyle}"/>
+          <TextBlock Text="Overlay stamps, badges, or signatures and apply non-destructive resize, crop, rotate, flip, and tone adjustments." Style="{StaticResource MutedStyle}" Margin="0,0,0,10"/>
+
+          <Button Style="{StaticResource PrimaryButtonStyle}" Content="+ Import Image Overlay" Command="{Binding Workspace.AddImageWatermarkLayerCommand}" Margin="0,0,0,10"/>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedScalePercent, StringFormat='{}{0:0}%'}" FontSize="11.5" Margin="0,6,0,0"/><TextBlock Text="Overlay Scale" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="5" Maximum="100" Value="{Binding Workspace.SelectedScalePercent}"/>
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedOpacity, Converter={StaticResource PctFmt}}" FontSize="11.5" Margin="0,6,0,0"/><TextBlock Text="Overlay Opacity" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="0" Maximum="1" Value="{Binding Workspace.SelectedOpacity}"/>
+
+          <Separator Background="{DynamicResource BorderBrushSubtle}" Margin="0,12"/>
+          <TextBlock Text="Non-Destructive Photo Adjustments" Style="{StaticResource SectionTitleStyle}"/>
+
+          <UniformGrid Columns="4" Margin="0,0,0,8">
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="↻ 90°" Command="{Binding Workspace.RotateRight90Command}" Margin="0,0,3,0" Padding="4,6" FontSize="11.5"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="↻ 180°" Command="{Binding Workspace.Rotate180Command}" Margin="2,0,2,0" Padding="4,6" FontSize="11.5"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="⇄ Flip H" Command="{Binding Workspace.FlipHorizontalCommand}" Margin="2,0,2,0" Padding="4,6" FontSize="11.5"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="⇅ Flip V" Command="{Binding Workspace.FlipVerticalCommand}" Margin="3,0,0,0" Padding="4,6" FontSize="11.5"/>
+          </UniformGrid>
+
+          <TextBlock Text="Resize Mode" Style="{StaticResource LabelStyle}"/>
+          <ComboBox ItemsSource="{Binding Workspace.ResizeModes}" SelectedItem="{Binding Workspace.Adjustments.ResizeMode}"/>
+          <UniformGrid Columns="2" Margin="0,6,0,0">
+            <StackPanel Margin="0,0,4,0">
+              <TextBlock Text="Width (px)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Workspace.Adjustments.TargetWidth}"/>
+            </StackPanel>
+            <StackPanel Margin="4,0,0,0">
+              <TextBlock Text="Height (px)" Style="{StaticResource LabelStyle}"/>
+              <TextBox Text="{Binding Workspace.Adjustments.TargetHeight}"/>
+            </StackPanel>
+          </UniformGrid>
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.Adjustments.ResizePercent, StringFormat='{}{0:0}%'}" FontSize="11" Margin="0,8,0,0"/><TextBlock Text="Resize Percentage" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="10" Maximum="200" Value="{Binding Workspace.Adjustments.ResizePercent}"/>
+
+          <CheckBox Content="Enable Crop (normalized 0.0 – 1.0)" IsChecked="{Binding Workspace.Adjustments.EnableCrop}" Margin="0,8,0,2"/>
+          <UniformGrid Columns="2">
+            <TextBox Text="{Binding Workspace.Adjustments.CropLeft}" Margin="0,0,3,4" ToolTip="Left (0..1)"/>
+            <TextBox Text="{Binding Workspace.Adjustments.CropTop}" Margin="3,0,0,4" ToolTip="Top (0..1)"/>
+            <TextBox Text="{Binding Workspace.Adjustments.CropWidth}" Margin="0,0,3,0" ToolTip="Width (0..1)"/>
+            <TextBox Text="{Binding Workspace.Adjustments.CropHeight}" Margin="3,0,0,0" ToolTip="Height (0..1)"/>
+          </UniformGrid>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.Adjustments.Brightness, StringFormat='{}{0:0}'}" FontSize="11" Margin="0,8,0,0"/><TextBlock Text="Brightness" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="-80" Maximum="80" Value="{Binding Workspace.Adjustments.Brightness}"/>
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.Adjustments.Contrast, StringFormat='{}{0:0}'}" FontSize="11" Margin="0,8,0,0"/><TextBlock Text="Contrast" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="-80" Maximum="80" Value="{Binding Workspace.Adjustments.Contrast}"/>
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.Adjustments.Saturation, StringFormat='{}{0:0}'}" FontSize="11" Margin="0,8,0,0"/><TextBlock Text="Saturation" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="-100" Maximum="100" Value="{Binding Workspace.Adjustments.Saturation}"/>
+
+          <UniformGrid Columns="2" Margin="0,12,0,0">
+            <Button Style="{StaticResource PrimaryButtonStyle}" Content="Apply Adjustments" Command="{Binding Workspace.NotifyAdjustmentsChangedCommand}" Margin="0,0,4,0"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Reset Edits" Command="{Binding Workspace.ResetAdjustmentsCommand}" Margin="4,0,0,0"/>
+          </UniformGrid>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

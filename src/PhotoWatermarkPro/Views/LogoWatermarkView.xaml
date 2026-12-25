@@ -1,0 +1,91 @@
+<UserControl x:Class="PhotoWatermarkPro.Views.LogoWatermarkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:PhotoWatermarkPro.Controls"
+             xmlns:conv="clr-namespace:PhotoWatermarkPro.Converters">
+  <UserControl.Resources>
+    <conv:PercentFormatterConverter x:Key="PctFmt"/>
+    <conv:BoolToVisibilityConverter x:Key="BoolVis"/>
+  </UserControl.Resources>
+  <Grid Margin="14">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="12"/>
+      <ColumnDefinition Width="380"/>
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="0" ClipToBounds="True">
+      <ctrl:WatermarkCanvasControl x:Name="LogoCanvas"
+                                   ImageSource="{Binding Workspace.WatermarkedImageSource}"
+                                   LayerBoundsList="{Binding Workspace.LayerBoundsList}"
+                                   SelectedLayerId="{Binding Workspace.SelectedLayerId, Mode=TwoWay}"
+                                   ShowGuides="{Binding Workspace.ShowGuides}"
+                                   SnapEnabled="{Binding Workspace.SnapToGuides}"
+                                   SafeMarginPercent="{Binding Workspace.SelectedMarginPercent}"/>
+    </Border>
+
+    <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="14">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="Logo Watermark Studio" Style="{StaticResource SectionTitleStyle}"/>
+          <TextBlock Text="Supports PNG, transparent PNG, WEBP, JPG, and safe vector SVG. Original alpha transparency is always preserved." Style="{StaticResource MutedStyle}" Margin="0,0,0,10"/>
+
+          <Border Background="{DynamicResource BgSurfaceBrush}" BorderBrush="{DynamicResource AccentBlueBrush}" BorderThickness="1.5"
+                  CornerRadius="10" Padding="14" AllowDrop="True" Drop="OnLogoDrop" Margin="0,0,0,10">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Text="◈ Drop Logo Here (PNG / WEBP / SVG)" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding Workspace.SelectedImagePath}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,4,0,8" HorizontalAlignment="Center" MaxWidth="310"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Import New Logo" Command="{Binding Workspace.AddLogoLayerCommand}" Padding="12,6" FontSize="12"/>
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Replace" Command="{Binding Workspace.ReplaceSelectedLogoCommand}" Margin="6,0,0,0" Padding="10,6" FontSize="12"/>
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Remove" Command="{Binding Workspace.RemoveSelectedLayerCommand}" Margin="6,0,0,0" Padding="10,6" FontSize="12"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="★ Save Active Logo to Brand Kit" Command="{Binding BrandKit.SaveActiveLogoToBrandKitCommand}" Margin="0,0,0,10"/>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedScalePercent, StringFormat='{}{0:0}%'}" FontSize="11.5" Margin="0,8,0,0"/><TextBlock Text="Logo Scale (% of short edge)" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="2" Maximum="95" Value="{Binding Workspace.SelectedScalePercent}"/>
+          <CheckBox Content="Maintain Aspect Ratio" IsChecked="{Binding Workspace.SelectedMaintainAspect}"/>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedOpacity, Converter={StaticResource PctFmt}}" FontSize="11.5" Margin="0,8,0,0"/><TextBlock Text="Opacity" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="0" Maximum="1" TickFrequency="0.01" Value="{Binding Workspace.SelectedOpacity}"/>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedRotation, StringFormat='{}{0:0}°'}" FontSize="11.5" Margin="0,8,0,0"/><TextBlock Text="Rotation" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="-180" Maximum="180" Value="{Binding Workspace.SelectedRotation}"/>
+
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Workspace.SelectedMarginPercent, StringFormat='{}{0:0.0}%'}" FontSize="11.5" Margin="0,8,0,0"/><TextBlock Text="Safe Edge Margin" Style="{StaticResource LabelStyle}"/></DockPanel>
+          <Slider Minimum="0" Maximum="25" Value="{Binding Workspace.SelectedMarginPercent}"/>
+
+          <Separator Background="{DynamicResource BorderBrushSubtle}" Margin="0,12"/>
+          <TextBlock Text="Logo Effects &amp; Framing" Style="{StaticResource SectionTitleStyle}"/>
+          <CheckBox Content="Logo Drop Shadow" IsChecked="{Binding Workspace.SelectedEnableShadow}"/>
+          <CheckBox Content="Silhouette Outline Glow" IsChecked="{Binding Workspace.SelectedEnableLogoOutline}"/>
+          <CheckBox Content="Background Card Behind Logo" IsChecked="{Binding Workspace.SelectedEnableBackground}"/>
+          <CheckBox Content="Border Frame" IsChecked="{Binding Workspace.SelectedEnableBorder}"/>
+          <Grid Visibility="{Binding Workspace.SelectedEnableBorder, Converter={StaticResource BoolVis}}" Margin="0,4,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding Workspace.SelectedBorderColorHex, UpdateSourceTrigger=PropertyChanged}"/>
+            <Slider Grid.Column="2" Minimum="1" Maximum="12" Value="{Binding Workspace.SelectedBorderWidth}" VerticalAlignment="Center"/>
+          </Grid>
+
+          <TextBlock Text="Quick Position" Style="{StaticResource LabelStyle}" Margin="0,12,0,4"/>
+          <UniformGrid Columns="3">
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="TL" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="TopLeft"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="TC" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="TopCenter"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="TR" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="TopRight"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="ML" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="MiddleLeft"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="C" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="Center"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="MR" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="MiddleRight"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="BL" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="BottomLeft"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="BC" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="BottomCenter"/>
+            <Button Style="{StaticResource PosPresetButtonStyle}" Content="BR" Command="{Binding Workspace.SetPositionPresetCommand}" CommandParameter="BottomRight"/>
+          </UniformGrid>
+
+          <Button Style="{StaticResource GoldButtonStyle}" Content="Export Watermarked Image" Command="{Binding Workspace.ExportCurrentImageCommand}" Margin="0,14,0,0"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

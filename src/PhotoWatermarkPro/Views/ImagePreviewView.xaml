@@ -1,0 +1,73 @@
+<UserControl x:Class="PhotoWatermarkPro.Views.ImagePreviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:PhotoWatermarkPro.Controls"
+             xmlns:models="clr-namespace:PhotoWatermarkPro.Core.Models;assembly=PhotoWatermarkPro.Core">
+  <Grid Margin="14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Style="{StaticResource CardStyle}" Padding="12,10" Margin="0,0,0,10">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="−" Click="OnZoomOut" Padding="10,4"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Fit" Click="OnZoomFit" Margin="4,0" Padding="10,4"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="+" Click="OnZoomIn" Padding="10,4"/>
+          <Button Style="{StaticResource GoldButtonStyle}" Content="Export" Command="{Binding Workspace.ExportCurrentImageCommand}" Margin="10,0,0,0" Padding="14,5"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Before &amp; After Comparison:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Split Slider" Click="OnModeSlider" Padding="10,5" FontSize="12"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Side by Side" Click="OnModeSide" Margin="6,0,0,0" Padding="10,5" FontSize="12"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Original" Click="OnModeOrig" Margin="6,0,0,0" Padding="10,5" FontSize="12"/>
+          <Button Style="{StaticResource SecondaryButtonStyle}" Content="Watermarked" Click="OnModeAfter" Margin="6,0,0,0" Padding="10,5" FontSize="12"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="12"/>
+        <ColumnDefinition Width="310"/>
+      </Grid.ColumnDefinitions>
+
+      <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="0" ClipToBounds="True">
+        <ctrl:BeforeAfterControl x:Name="CompareCtrl"
+                                 BeforeImage="{Binding Workspace.OriginalImageSource}"
+                                 AfterImage="{Binding Workspace.WatermarkedImageSource}"
+                                 Mode="{Binding Workspace.ComparisonMode, Mode=TwoWay}"
+                                 SplitFraction="{Binding Workspace.SplitFraction, Mode=TwoWay}"/>
+      </Border>
+
+      <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Image &amp; Output Info" Style="{StaticResource SectionTitleStyle}"/>
+            <TextBlock Text="{Binding Workspace.ActiveImageInfo.DimensionsDisplay, StringFormat='Original: {0}'}" FontSize="12.5" Margin="0,2"/>
+            <TextBlock Text="{Binding Workspace.OutputDimensionsDisplay, StringFormat='Output: {0}'}" FontSize="12.5" Margin="0,2"/>
+            <TextBlock Text="{Binding Workspace.ActiveImageInfo.FileSizeDisplay, StringFormat='Original Size: {0}'}" FontSize="12.5" Margin="0,2"/>
+            <TextBlock Text="{Binding Workspace.EstimatedSizeDisplay, StringFormat='Estimated Output: {0}'}" FontSize="12.5" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,2"/>
+            <TextBlock Text="{Binding Workspace.LastExportSizeDisplay, StringFormat='Actual Exported: {0}'}" FontSize="12.5" Foreground="{DynamicResource SuccessBrush}" Margin="0,2"/>
+            <TextBlock Text="{Binding Workspace.ActiveImageInfo.CameraDisplay, StringFormat='Camera: {0}'}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,2"/>
+            <TextBlock Text="{Binding Workspace.ActiveImageInfo.ExposureInfo}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
+            <Separator Background="{DynamicResource BorderBrushSubtle}" Margin="0,8"/>
+            <TextBlock Text="EXIF / IPTC / ICC Metadata" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,6"/>
+          </StackPanel>
+          <DataGrid ItemsSource="{Binding Workspace.MetadataEntries}" IsReadOnly="True" FontSize="11">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Tag" Binding="{Binding Tag}" Width="*"/>
+              <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="1.2*"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <TextBlock Grid.Row="2" Margin="0,8,0,0" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"
+               Text="WYSIWYG Guarantee: Preview and final file export execute the exact same WatermarkEngine rendering pipeline."/>
+  </Grid>
+</UserControl>
